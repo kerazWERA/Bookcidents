@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", "Newsreader", Georgia, serif;
+  --font-editorial: "Newsreader", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --color-paper: #FAF8F5;
+  --color-paper-warm: #F3EFE9;
+  --color-paper-deep: #EAE4DA;
+  --color-ink: #1C1917;
+  --color-ink-muted: #5C554E;
+  --color-ink-subtle: #8A8177;
+  --color-rule: #E4DDD2;
+  --color-forest: #2C4C3B;
+  --color-forest-soft: #EBF0EC;
+  --color-terracotta: #9E4A36;
+  --color-terracotta-soft: #F6ECE9;
+  --color-ochre: #8C6A32;
+  --color-ochre-soft: #F5EFE3;
+  --color-slate-blue: #3C5266;
+  --color-slate-soft: #EBF0F4;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+/* Subtle paper grain overlay kept whisper quiet */
+.paper-surface {
+  background-color: #FAF8F5;
+  background-image: radial-gradient(rgba(28, 25, 23, 0.025) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Elegant thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #D7CFC2;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8AE9E;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
